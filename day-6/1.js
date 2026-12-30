@@ -102,3 +102,14 @@ console.log(products.reduce((acc, p) => {
 
 // 6. products in each category
 console.log("Product in each category: ");
+console.log(products.reduce((acc, p) => {
+    (acc[p.category] ??= []).push(p.name);
+    return acc;
+}, {}));
+
+console.log(products.reduce((acc, p) => {
+    acc[p.category] = (acc[p.category] ?? 0) + 1;
+    return acc;
+}, {}));
+
+
